@@ -95,8 +95,8 @@ Boa noite! Aqui estão os exercícios organizados conforme você solicitou, divi
 | MÉDIA ARITMÉTICA | MENSAGEM |
 | :--- | :--- |
 | 0,0 a 3,0 | Reprovado |
-| 3,0 a 7,0 | Exame |
-| 7,0 a 10,0 | Aprovado |
+| 3,0 a 6,0 | Exame |
+| 6,0 a 10,0 | Aprovado |
 **
 
 **Pseudocódigo:**
@@ -113,13 +113,13 @@ media <- (notal + nota2 + nota3) / 3
 ESCREVA "Média aritmética: ", media
 SE media >= 0 E media < 3
 ENTÃO ESCREVA "Reprovado"
-SE media >= 3 E media < 7
+SE media >= 3 E media < 6
 ENTÃO INÍCIO
 ESCREVA "Exame"
 nota_exame <- 12 - media
 ESCREVA "Deve tirar nota ", nota_exame, " para ser aprovado"
 FIM
-SE media >= 7 E media <= 10
+SE media >= 6 E media <= 10
 ENTÃO ESCREVA "Aprovado"
 FIM_ALGORITMO.
 ```
@@ -142,11 +142,11 @@ console.log("Média aritmética: " + media);
 
 if (media >= 0 && media < 3) {
     console.log("Reprovado");
-} else if (media >= 3 && media < 7) {
+} else if (media >= 3 && media < 6) {
     console.log("Exame");
     nota_exame = 12 - media;
     console.log("Deve tirar nota " + nota_exame + " para ser aprovado");
-} else if (media >= 7 && media <= 10) {
+} else if (media >= 6 && media <= 10) {
     console.log("Aprovado");
 }
 ```

@@ -122,11 +122,11 @@ exigida é 6,0.</p>
 <td style="text-align: left;">Reprovado</td>
 </tr>
 <tr>
-<td style="text-align: left;">3,0 a 7,0</td>
+<td style="text-align: left;">3,0 a 6,0</td>
 <td style="text-align: left;">Exame</td>
 </tr>
 <tr>
-<td style="text-align: left;">7,0 a 10,0</td>
+<td style="text-align: left;">6,0 a 10,0</td>
 <td style="text-align: left;">Aprovado</td>
 </tr>
 </tbody>
@@ -145,13 +145,13 @@ media &lt;- (notal + nota2 + nota3) / 3
 ESCREVA &quot;Média aritmética: &quot;, media
 SE media &gt;= 0 E media &lt; 3
 ENTÃO ESCREVA &quot;Reprovado&quot;
-SE media &gt;= 3 E media &lt; 7
+SE media &gt;= 3 E media &lt; 6
 ENTÃO INÍCIO
 ESCREVA &quot;Exame&quot;
 nota_exame &lt;- 12 - media
 ESCREVA &quot;Deve tirar nota &quot;, nota_exame, &quot; para ser aprovado&quot;
 FIM
-SE media &gt;= 7 E media &lt;= 10
+SE media &gt;= 6 E media &lt;= 10
 ENTÃO ESCREVA &quot;Aprovado&quot;
 FIM_ALGORITMO.</code></pre>
 <p>**</p>
@@ -172,11 +172,11 @@ class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb2-
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (media <span class="op">&gt;=</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> media <span class="op">&lt;</span> <span class="dv">3</span>) {</span>
 <span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">&quot;Reprovado&quot;</span>)<span class="op">;</span></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> <span class="cf">if</span> (media <span class="op">&gt;=</span> <span class="dv">3</span> <span class="op">&amp;&amp;</span> media <span class="op">&lt;</span> <span class="dv">7</span>) {</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> <span class="cf">if</span> (media <span class="op">&gt;=</span> <span class="dv">3</span> <span class="op">&amp;&amp;</span> media <span class="op">&lt;</span> <span class="dv">6</span>) {</span>
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">&quot;Exame&quot;</span>)<span class="op">;</span></span>
 <span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    nota_exame <span class="op">=</span> <span class="dv">12</span> <span class="op">-</span> media<span class="op">;</span></span>
 <span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">&quot;Deve tirar nota &quot;</span> <span class="op">+</span> nota_exame <span class="op">+</span> <span class="st">&quot; para ser aprovado&quot;</span>)<span class="op">;</span></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> <span class="cf">if</span> (media <span class="op">&gt;=</span> <span class="dv">7</span> <span class="op">&amp;&amp;</span> media <span class="op">&lt;=</span> <span class="dv">10</span>) {</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> <span class="cf">if</span> (media <span class="op">&gt;=</span> <span class="dv">6</span> <span class="op">&amp;&amp;</span> media <span class="op">&lt;=</span> <span class="dv">10</span>) {</span>
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">&quot;Aprovado&quot;</span>)<span class="op">;</span></span>
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
 <hr />
