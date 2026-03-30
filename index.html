@@ -1,0 +1,1167 @@
+<style>
+
+* {
+  font-family: Arial, sans-serif;
+  text-align: justify;
+}
+
+body {
+  margin: 1cm 2cm;
+}
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 20px 0;
+  }
+  th, td {
+    border: 1px solid #dddddd;
+    padding: 8px 12px;
+    text-align: left;
+  }
+  th {
+    background-color: #f4f4f4;
+    font-weight: bold;
+  }
+  tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }
+
+</style>
+<hr />
+<h1
+id="lista-de-exercícios-estrutura-condicional---valor-7-pontos">Lista de
+Exercícios: Estrutura Condicional - Valor: 7 pontos</h1>
+<p><strong>Sobre esta lista:</strong> Esta lista de exercícios é oriunda
+do livro <em>Fundamentos da programação de computadores</em>, da autora
+Fernanda Ascencio. O objetivo principal é praticar a conversão da lógica
+algorítmica (pseudocódigo) para a linguagem de programação TypeScript e
+posteriormente, implementar os exercícios propostos sem o auxílio do
+pseudocódigo, apenas com a descrição do problema.</p>
+<h2 id="instruções-para-a-realização-e-entrega">Instruções para a
+Realização e Entrega</h2>
+<h3 id="onde-escrever-o-código">1. Onde escrever o código?</h3>
+<p>Nós usaremos o <strong>TypeScript Playground</strong>, um ambiente
+gratuito na internet que permite escrever e testar seus códigos. *
+Acesse: <a href="https://www.typescriptlang.org/play">TypeScript
+Playground</a> * Apague qualquer texto que já venha escrito na tela
+esquerda e escreva a sua solução do exercício lá.</p>
+<h3 id="como-salvar-o-seu-código-no-computador">2. Como salvar o seu
+código no computador?</h3>
+<p>O Playground não salva os arquivos no seu computador automaticamente.
+Você precisará copiar o texto e salvar usando o <strong>Bloco de
+Notas</strong> do Windows.</p>
+<ol type="1">
+<li><p>No TypeScript Playground, selecione todo o código que você fez,
+clique com o botão direito e escolha <strong>Copiar</strong>.</p></li>
+<li><p>Abra o programa <strong>Bloco de Notas</strong> no seu computador
+(basta pesquisar por “Bloco de Notas” no menu Iniciar).</p></li>
+<li><p>Cole o código copiado dentro do Bloco de Notas.</p></li>
+<li><p>Vá em <strong>Arquivo &gt; Salvar Como…</strong></p></li>
+<li><p><strong>MUITO IMPORTANTE:</strong> Na janela que abrir, na opção
+“Tipo”, mude de “Documentos de texto (*.txt)” para <strong>“Todos os
+arquivos (<em>.</em>)”</strong>.</p></li>
+<li><p>No campo “Nome do arquivo”, digite o nome exato da atividade.</p>
+<ul>
+<li>Para os exercícios guiados, use: <code>guiado_01.ts</code>,
+<code>guiado_02.ts</code>, etc.</li>
+<li>Para os exercícios propostos, use: <code>proposto_01.ts</code>,
+<code>proposto_02.ts</code>, etc.</li>
+</ul></li>
+<li><p>Clique em Salvar. Repita esse processo para cada exercício da
+lista.</p></li>
+</ol>
+<h3 id="como-enviar-a-lista-pronta">3. Como enviar a lista pronta?</h3>
+<p>Para não ter que me enviar dezenas de arquivos soltos, você deve
+“zipar” (compactar) todos eles em uma única pasta.</p>
+<ol type="1">
+<li><p>Coloque todos os arquivos <code>.ts</code> que você salvou em uma
+mesma pasta no seu computador.</p></li>
+<li><p>Selecione todos os arquivos, clique com o botão direito do mouse
+sobre eles.</p></li>
+<li><p>Escolha a opção <strong>“Enviar para”</strong> e depois
+<strong>“Pasta compactada (zipada)”</strong>.</p></li>
+<li><p>Um novo arquivo com o ícone de um zíper será criado. É esse
+arquivo <code>.zip</code> que você deverá me enviar.</p></li>
+</ol>
+<p><strong>Precisa de ajuda com o uso do computador?</strong></p>
+<p>Se você nunca fez esses procedimentos antes, assista a estes vídeos
+curtos e diretos que mostram o passo a passo na tela:</p>
+<ul>
+<li><p><a
+href="https://www.youtube.com/results?search_query=como+salvar+arquivo+com+outra+extensao+no+bloco+de+notas+windows">Vídeo:
+Como salvar arquivos com outras extensões no Bloco de Notas</a></p></li>
+<li><p><a
+href="https://www.youtube.com/results?search_query=como+compactar+arquivos+em+zip+windows">Vídeo:
+Como compactar (zipar) arquivos e pastas no Windows</a></p></li>
+</ul>
+<hr />
+<p>Boa noite! Aqui estão os exercícios organizados conforme você
+solicitou, divididos em duas seções. Para os exercícios resolvidos, eles
+foram renumerados e os códigos em TypeScript foram adicionados de acordo
+com a sua regra (resto da divisão por 4 igual a 1), com todas as
+variáveis declaradas explicitamente no início e sem a utilização de
+funções.</p>
+<h1 id="exercícios-resolvidos">Exercícios Resolvidos</h1>
+<h3 id="exercício-1">Exercício 1</h3>
+<p><strong>Enunciado:</strong> Faça um programa que receba três notas de
+um aluno, calcule e mostre a média aritmética e a mensagem constante na
+tabela a seguir. Aos alunos que ficaram para exame, calcule e mostre a
+nota que deverão tirar para serem aprovados, considerando que a média
+exigida é 6,0.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">MÉDIA ARITMÉTICA</th>
+<th style="text-align: left;">MENSAGEM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">0,0 a 3,0</td>
+<td style="text-align: left;">Reprovado</td>
+</tr>
+<tr>
+<td style="text-align: left;">3,0 a 7,0</td>
+<td style="text-align: left;">Exame</td>
+</tr>
+<tr>
+<td style="text-align: left;">7,0 a 10,0</td>
+<td style="text-align: left;">Aprovado</td>
+</tr>
+</tbody>
+</table>
+<p>**</p>
+<p><strong>Pseudocódigo:</strong></p>
+<pre class="text"><code>ALGORITMO
+DECLARE notal, nota2, nota3, media, nota_exame NUMÉRICO
+ESCREVA &quot;Digite a primeira nota: &quot;
+LEIA notal
+ESCREVA &quot;Digite a segunda nota: &quot;
+LEIA nota2
+ESCREVA &quot;Digite a terceira nota: &quot;
+LEIA nota3
+media &lt;- (notal + nota2 + nota3) / 3
+ESCREVA &quot;Média aritmética: &quot;, media
+SE media &gt;= 0 E media &lt; 3
+ENTÃO ESCREVA &quot;Reprovado&quot;
+SE media &gt;= 3 E media &lt; 7
+ENTÃO INÍCIO
+ESCREVA &quot;Exame&quot;
+nota_exame &lt;- 12 - media
+ESCREVA &quot;Deve tirar nota &quot;, nota_exame, &quot; para ser aprovado&quot;
+FIM
+SE media &gt;= 7 E media &lt;= 10
+ENTÃO ESCREVA &quot;Aprovado&quot;
+FIM_ALGORITMO.</code></pre>
+<p>**</p>
+<p><strong>Resolução em TypeScript:</strong></p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> nota1<span class="op">:</span> <span class="dt">number</span><span class="op">;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> nota2<span class="op">:</span> <span class="dt">number</span><span class="op">;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> nota3<span class="op">:</span> <span class="dt">number</span><span class="op">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> media<span class="op">:</span> <span class="dt">number</span><span class="op">;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> nota_exame<span class="op">:</span> <span class="dt">number</span><span class="op">;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>nota1 <span class="op">=</span> <span class="bu">Number</span>(<span class="fu">prompt</span>(<span class="st">&#39;Insira o valor: &#39;</span>))<span class="op">;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>nota2 <span class="op">=</span> <span class="bu">Number</span>(<span class="fu">prompt</span>(<span class="st">&#39;Insira o valor: &#39;</span>))<span class="op">;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>nota3 <span class="op">=</span> <span class="bu">Number</span>(<span class="fu">prompt</span>(<span class="st">&#39;Insira o valor: &#39;</span>))<span class="op">;</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>media <span class="op">=</span> (nota1 <span class="op">+</span> nota2 <span class="op">+</span> nota3) <span class="op">/</span> <span class="dv">3</span><span class="op">;</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">&quot;Média aritmética: &quot;</span> <span class="op">+</span> media)<span class="op">;</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (media <span class="op">&gt;=</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> media <span class="op">&lt;</span> <span class="dv">3</span>) {</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">&quot;Reprovado&quot;</span>)<span class="op">;</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> <span class="cf">if</span> (media <span class="op">&gt;=</span> <span class="dv">3</span> <span class="op">&amp;&amp;</span> media <span class="op">&lt;</span> <span class="dv">7</span>) {</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">&quot;Exame&quot;</span>)<span class="op">;</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    nota_exame <span class="op">=</span> <span class="dv">12</span> <span class="op">-</span> media<span class="op">;</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">&quot;Deve tirar nota &quot;</span> <span class="op">+</span> nota_exame <span class="op">+</span> <span class="st">&quot; para ser aprovado&quot;</span>)<span class="op">;</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> <span class="cf">if</span> (media <span class="op">&gt;=</span> <span class="dv">7</span> <span class="op">&amp;&amp;</span> media <span class="op">&lt;=</span> <span class="dv">10</span>) {</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">&quot;Aprovado&quot;</span>)<span class="op">;</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<hr />
+<h3 id="exercício-2">Exercício 2</h3>
+<p><strong>Enunciado:</strong> Faça um programa que receba três números
+e mostre-os em ordem crescente. Suponha que o usuário digitará três
+números diferentes.</p>
+<p><strong>Pseudocódigo:</strong></p>
+<pre class="text"><code>ALGORITMO
+DECLARE num1, num2, num3 NUMÉRICO
+ESCREVA &quot;Digite o primeiro número: &quot;
+LEIA numl
+ESCREVA &quot;Digite o segundo número: &quot;
+LEIA num2
+ESCREVA &quot;Digite o terceiro número: &quot;
+LEIA num3
+SE num1 &lt; num2 E numl &lt; num3
+ENTÃO SE num2 &lt; num3
+ENTÃO ESCREVA &quot;A ordem crescente é: &quot;,numl,&quot;-&quot;, num2,&quot;-&quot;, num3
+SENÃO ESCREVA &quot;A ordem crescente é: &quot;,numl,&quot;-&quot;, num3,&quot;-&quot;, num2
+SE num2 &lt; numl E num2 &lt; num3
+ENTÃO SE numl &lt; num3
+ENTÃO ESCREVA &quot;A ordem crescente é: &quot;,num2,&quot;-&quot;, num1,&quot;-&quot;, num3
+SENÃO ESCREVA &quot;A ordem crescente é: &quot;, num2, &quot;-&quot;, num3, &quot;-&quot;, numl
+SE num3 &lt; numl E num3 &lt; num2
+ENTÃO SE numl &lt; num2
+ENTÃO ESCREVA &quot;A ordem crescente é: &quot;,num3,&quot;-&quot;, numl,&quot;-&quot;, num2
+SENÃO ESCREVA &quot;A ordem crescente é: &quot;,num3,&quot;-&quot;, num2,&quot;-&quot;, numl
+FIM_ALGORITMO.</code></pre>
+<p>**</p>
+<hr />
+<h3 id="exercício-3">Exercício 3</h3>
+<p><strong>Enunciado:</strong> Faça um programa que receba um número
+inteiro e verifique se é par ou ímpar.</p>
+<p><strong>Pseudocódigo:</strong></p>
+<pre class="text"><code>ALGORITMO
+DECLARE num, r NUMÉRICO
+ESCREVA &quot;Digite um número: &quot;
+LEIA num
+r &lt;- RESTO (num/2)
+SE r = 0
+ENTÃO ESCREVA &quot;O número é par&quot;
+SENÃO ESCREVA &quot;O número é ímpar&quot;
+FIM_ALGORITMO.</code></pre>
+<p>**</p>
+<hr />
+<h3 id="exercício-4">Exercício 4</h3>
+<p><strong>Enunciado:</strong> Faça um programa que mostre o menu de
+opções a seguir, receba a opção do usuário e os dados necessários para
+executar cada operação. Menu de opções: 1. Somar dois números. 2. Raiz
+quadrada de um número. Digite a opção desejada:.</p>
+<p><strong>Pseudocódigo:</strong></p>
+<pre class="text"><code>ALGORITMO
+DECLARE num1, num2, soma, raiz, op NUMÉRICO
+ESCREVA &quot;MENU&quot;
+ESCREVA &quot;1- Somar dois números&quot;
+ESCREVA &quot;2- Raiz quadrada de um número&quot;
+ESCREVA &quot;Digite sua opção: &quot;
+LEIA op
+SE op = 1
+ENTÃO INÍCIO
+ESCREVA &quot;Digite um valor para o primeiro número:&quot;
+LEIA numl
+ESCREVA &quot;Digite um valor para o segundo número:&quot;
+LEIA num2
+soma &lt;- num1 + num2
+ESCREVA &quot;A soma de &quot;, numl,&quot; e &quot;, num2,&quot; é&quot;, soma
+FIM
+SE op = 2
+ENTÃO INÍCIO
+ESCREVA &quot;Digite um valor: &quot;
+LEIA num1
+raiz &lt;- raiz_quadrada(num1)
+ESCREVA &quot;A raiz quadrada de &quot;, numl,&quot; é &quot;, raiz
+FIM
+SE op &lt;&gt; 1 E op &lt;&gt; 2
+ENTÃO ESCREVA &quot;Opção inválida!&quot;
+FIM_ALGORITMO.</code></pre>
+<p>**</p>
+<hr />
+<h3 id="exercício-5">Exercício 5</h3>
+<p><strong>Enunciado:</strong> Faça um programa que determine a data
+cronologicamente maior entre duas datas fornecidas pelo usuário. Cada
+data deve ser composta por três valores inteiros, em que o primeiro
+representa o dia, o segundo, o mês e o terceiro, o ano.</p>
+<p><strong>Pseudocódigo:</strong></p>
+<pre class="text"><code>ALGORITMO
+DECLARE d1, m1, a1, d2, m2, a2 NUMÉRICO
+ESCREVA &quot;Digite a primeira data&quot;
+ESCREVA &quot; dia (dd): &quot;
+LEIA d1
+ESCREVA &quot; mês (mm): &quot;
+LEIA m1
+ESCREVA &quot; ano (aaaa): &quot;
+LEIA a1
+ESCREVA &quot;Digite a segunda data&quot;
+ESCREVA &quot; dia (dd): &quot;
+LEIA d2
+ESCREVA &quot; mês (mm): &quot;
+LEIA m2
+ESCREVA &quot; ano (aaaa): &quot;
+LEIA a2
+SE a1 &gt; a2
+ENTÃO ESCREVA &quot;A maior data é: &quot;, dl,&quot;-&quot;,ml,&quot;-&quot;, a1
+SENÃO SE a2 &gt; a1
+ENTÃO ESCREVA &quot;A maior data é: &quot;,d2,&quot;-&quot;,m2,&quot;-&quot;, a2
+SENÃO SE m1 &gt; m2
+ENTÃO ESCREVA &quot;A maior data é: &quot;,dl,&quot;-&quot;, ml,&quot;-&quot;, a1
+SENÃO SE m2 &gt; m1
+ENTÃO ESCREVA &quot;A maior data é: &quot;,d2, &quot;-&quot;,m2,&quot;-&quot;, a2
+SENÃO SE d1 &gt; d2
+ENTÃO ESCREVA &quot;A maior data é: &quot;-&quot;, dl,&quot;-&quot;, ml,&quot; -&quot;,a1
+SENÃO SE d2 &gt; d1
+ENTÃO ESCREVA &quot;A maior data é: &quot;,d2,&quot;-&quot;, m2,&quot;-&quot;,a2
+SENÃO ESCREVA &quot;As datas são iguais !&quot;
+FIM_ALGORITMO.</code></pre>
+<p>**</p>
+<p><strong>Resolução em TypeScript:</strong></p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> d1<span class="op">:</span> <span class="dt">number</span><span class="op">;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> m1<span class="op">:</span> <span class="dt">number</span><span class="op">;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> a1<span class="op">:</span> <span class="dt">number</span><span class="op">;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> d2<span class="op">:</span> <span class="dt">number</span><span class="op">;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> m2<span class="op">:</span> <span class="dt">number</span><span class="op">;</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> a2<span class="op">:</span> <span class="dt">number</span><span class="op">;</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">&quot;Digite a primeira data&quot;</span>)<span class="op">;</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>d1 <span class="op">=</span> <span class="bu">Number</span>(<span class="fu">prompt</span>(<span class="st">&#39;Insira o valor: &#39;</span>))<span class="op">;</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>m1 <span class="op">=</span> <span class="bu">Number</span>(<span class="fu">prompt</span>(<span class="st">&#39;Insira o valor: &#39;</span>))<span class="op">;</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>a1 <span class="op">=</span> <span class="bu">Number</span>(<span class="fu">prompt</span>(<span class="st">&#39;Insira o valor: &#39;</span>))<span class="op">;</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">&quot;Digite a segunda data&quot;</span>)<span class="op">;</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>d2 <span class="op">=</span> <span class="bu">Number</span>(<span class="fu">prompt</span>(<span class="st">&#39;Insira o valor: &#39;</span>))<span class="op">;</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>m2 <span class="op">=</span> <span class="bu">Number</span>(<span class="fu">prompt</span>(<span class="st">&#39;Insira o valor: &#39;</span>))<span class="op">;</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>a2 <span class="op">=</span> <span class="bu">Number</span>(<span class="fu">prompt</span>(<span class="st">&#39;Insira o valor: &#39;</span>))<span class="op">;</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (a1 <span class="op">&gt;</span> a2) {</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>    <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">&quot;A maior data é: &quot;</span> <span class="op">+</span> d1 <span class="op">+</span> <span class="st">&quot;-&quot;</span> <span class="op">+</span> m1 <span class="op">+</span> <span class="st">&quot;-&quot;</span> <span class="op">+</span> a1)<span class="op">;</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> <span class="cf">if</span> (a2 <span class="op">&gt;</span> a1) {</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>    <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">&quot;A maior data é: &quot;</span> <span class="op">+</span> d2 <span class="op">+</span> <span class="st">&quot;-&quot;</span> <span class="op">+</span> m2 <span class="op">+</span> <span class="st">&quot;-&quot;</span> <span class="op">+</span> a2)<span class="op">;</span></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> <span class="cf">if</span> (m1 <span class="op">&gt;</span> m2) {</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>    <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">&quot;A maior data é: &quot;</span> <span class="op">+</span> d1 <span class="op">+</span> <span class="st">&quot;-&quot;</span> <span class="op">+</span> m1 <span class="op">+</span> <span class="st">&quot;-&quot;</span> <span class="op">+</span> a1)<span class="op">;</span></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> <span class="cf">if</span> (m2 <span class="op">&gt;</span> m1) {</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>    <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">&quot;A maior data é: &quot;</span> <span class="op">+</span> d2 <span class="op">+</span> <span class="st">&quot;-&quot;</span> <span class="op">+</span> m2 <span class="op">+</span> <span class="st">&quot;-&quot;</span> <span class="op">+</span> a2)<span class="op">;</span></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> <span class="cf">if</span> (d1 <span class="op">&gt;</span> d2) {</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>    <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">&quot;A maior data é: &quot;</span> <span class="op">+</span> d1 <span class="op">+</span> <span class="st">&quot;-&quot;</span> <span class="op">+</span> m1 <span class="op">+</span> <span class="st">&quot;-&quot;</span> <span class="op">+</span> a1)<span class="op">;</span></span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> <span class="cf">if</span> (d2 <span class="op">&gt;</span> d1) {</span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>    <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">&quot;A maior data é: &quot;</span> <span class="op">+</span> d2 <span class="op">+</span> <span class="st">&quot;-&quot;</span> <span class="op">+</span> m2 <span class="op">+</span> <span class="st">&quot;-&quot;</span> <span class="op">+</span> a2)<span class="op">;</span></span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>    <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">&quot;As datas são iguais !&quot;</span>)<span class="op">;</span></span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<hr />
+<h3 id="exercício-6">Exercício 6</h3>
+<p><strong>Enunciado:</strong> Faça um programa que receba o código
+correspondente ao cargo de um funcionário e seu salário atual e mostre o
+cargo, o valor do aumento e seu novo salário. Os cargos estão na tabela
+a seguir:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">CÓDIGO</th>
+<th style="text-align: left;">CARGO</th>
+<th style="text-align: left;">PERCENTUAL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Escriturário</td>
+<td style="text-align: left;">50%</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Secretário</td>
+<td style="text-align: left;">35%</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Caixa</td>
+<td style="text-align: left;">20%</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">Gerente</td>
+<td style="text-align: left;">10%</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Diretor</td>
+<td style="text-align: left;">Não tem aumento</td>
+</tr>
+</tbody>
+</table>
+<p>**</p>
+<p><strong>Pseudocódigo:</strong></p>
+<pre class="text"><code>ALGORITMO
+DECLARE salario, aumento, novo_sal, cargo NUMÉRICO
+ESCREVA &quot;Digite o cargo do funcionário (1,2,3,4 ou 5)&quot;
+LEIA cargo
+ESCREVA &quot;Digite o valor do salário: &quot;
+LEIA salario
+SE cargo = 1
+ENTÃO INÍCIO
+ESCREVA &quot;O cargo é Escriturário&quot;
+aumento &lt;- salario * 50/100
+ESCREVA &quot;O valor do aumento é: &quot;, aumento
+novo_sal &lt;- salario + aumento
+ESCREVA &quot;O novo salário é: &quot;, novo_sal
+FIM
+SENÃO SE cargo = 2
+ENTÃO INÍCIO
+ESCREVA &quot;O cargo é Secretário&quot;
+aumento &lt;- salario * 35 / 100
+ESCREVA &quot;O valor do aumento é: &quot;, aumento
+novo_sal &lt;- salario + aumento
+ESCREVA &quot;O novo salário é: &quot;, novo_sal
+FIM
+SENÃO SE cargo = 3
+ENTÃO INÍCIO
+ESCREVA &quot;O cargo é Caixa&quot;
+aumento &lt;- salario * 20 / 100
+ESCREVA &quot;O valor do aumento é: &quot;, aumento
+novo_sal &lt;- salario + aumento
+ESCREVA &quot;O novo salário é: &quot;, novo_sal
+FIM
+SENÃO SE cargo = 4
+ENTÃO INÍCIO
+ESCREVA &quot;O cargo é Gerente&quot;
+aumento &lt;- salario * 10 / 100
+ESCREVA &quot;O valor do aumento é: &quot;, aumento
+novo_sal &lt;- salario + aumento
+ESCREVA &quot;O novo salário é: &quot;, novo_sal
+FIM
+SENÃO SE cargo = 5
+ENTÃO INÍCIO
+ESCREVA &quot;O cargo é Diretor&quot;
+aumento &lt;- salario * 0 / 100
+ESCREVA &quot;O valor do aumento é: &quot;, aumento
+novo_sal &lt;- salario + aumento
+ESCREVA &quot;O novo salário é: &quot;, novo_sal
+FIM
+SENÃO ESCREVA &quot;Cargo Inexistente!&quot;
+FIM_ALGORITMO.</code></pre>
+<p>**</p>
+<hr />
+<h3 id="exercício-7">Exercício 7</h3>
+<p><strong>Enunciado:</strong> Faça um programa que receba o salário
+inicial de um funcionário, calcule e mostre o novo salário, acrescido de
+bonificação e de auxílio escola.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">SALÁRIO</th>
+<th style="text-align: left;">BONIFICAÇÃO</th>
+<th style="text-align: left;">SALÁRIO</th>
+<th style="text-align: left;">AUXÍLIO ESCOLA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Até R$ 500,00</td>
+<td style="text-align: left;">5% do salário</td>
+<td style="text-align: left;">Até R$ 600,00</td>
+<td style="text-align: left;">R$ 150,00</td>
+</tr>
+<tr>
+<td style="text-align: left;">Entre R$ 500,00 e R$ 1.200,00</td>
+<td style="text-align: left;">12% do salário</td>
+<td style="text-align: left;">Acima de R$ 600,00</td>
+<td style="text-align: left;">R$ 100,00</td>
+</tr>
+<tr>
+<td style="text-align: left;">Acima de R$ 1.200,00</td>
+<td style="text-align: left;">Sem bonificação</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<p>**</p>
+<p><strong>Pseudocódigo:</strong></p>
+<pre class="text"><code>ALGORITMO
+DECLARE sal, novo_sal, boni, aux NUMÉRICO
+LEIA sal
+SE sal &lt;= 500
+ENTÃO boni &lt;- sal * 5/100
+SENÃO SE sal &lt;= 1200
+ENTÃO boni &lt;- sal * 12/100
+SENÃO boni &lt;- 0
+SE sal &lt;= 600
+ENTÃO aux &lt;- 150
+SENÃO aux &lt;- 100
+novo_sal &lt;- sal + boni + aux
+ESCREVA novo_sal
+FIM_ALGORITMO.</code></pre>
+<p>**</p>
+<hr />
+<h3 id="exercício-8">Exercício 8</h3>
+<p><strong>Enunciado:</strong> Um supermercado deseja reajustar os
+preços de seus produtos usando o seguinte critério: o produto poderá ter
+seu preço aumentado ou diminuído. Para o preço ser alterado, o produto
+deve preencher pelo menos um dos requisitos a seguir:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">VENDA MÉDIA MENSAL</th>
+<th style="text-align: left;">PREÇO ATUAL</th>
+<th style="text-align: left;">% DE AUMENTO</th>
+<th style="text-align: left;">% DE DIMINUIÇÃO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">&lt; 500</td>
+<td style="text-align: left;">&lt; R$ 30,00</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">&gt; 500 e 1.200</td>
+<td style="text-align: left;">&gt;= R$ 30,00 e &lt; R$ 80,00</td>
+<td style="text-align: left;">15</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">&gt; 1.200</td>
+<td style="text-align: left;">&gt;= R$ 80,00</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">20</td>
+</tr>
+</tbody>
+</table>
+<p>**</p>
+<p>Faça um programa que receba o preço atual e a venda média mensal do
+produto, calcule e mostre o novo preço.</p>
+<p><strong>Pseudocódigo:</strong></p>
+<pre class="text"><code>ALGORITMO
+DECLARE pre, venda, novo_pre NUMÉRICO
+LEIA pre, venda
+SE venda &lt; 500 OU pre &lt; 30
+ENTÃO novo_pre &lt;- pre + 10/100 * pre
+SENÃO SE (venda &gt;= 500 E venda &lt; 1200) OU (pre &gt;= 30 E pre &lt; 80)
+ENTÃO novo_pre &lt;- pre + 15/100 * pre
+SENÃO SE venda &gt;= 1200 OU pre &gt;= 80
+ENTÃO novo_pre &lt;- pre - 20/100 * pre
+ESCREVA novo_pre
+FIM_ALGORITMO.</code></pre>
+<p>**</p>
+<hr />
+<h3 id="exercício-9">Exercício 9</h3>
+<p><strong>Enunciado:</strong> Dados três valores X, Y e Z, verifique se
+eles podem ser os comprimentos dos lados de um triângulo e, se forem,
+verifique se é um triângulo equilátero, isósceles ou escaleno. Se eles
+não formarem um triângulo, escreva uma mensagem. Considere que: * o
+comprimento de cada lado de um triângulo é menor que a soma dos outros
+dois lados; * chama-se equilátero o triângulo que tem três lados iguais;
+* denomina-se isósceles o triângulo que tem o comprimento de dois lados
+iguais; * recebe o nome de escaleno o triângulo que tem os três lados
+diferentes.</p>
+<p><strong>Pseudocódigo:</strong></p>
+<pre class="text"><code>ALGORITMO
+DECLARE x, y, z NUMÉRICO
+LEIA x, y, z
+SE x &lt; y + z E y &lt; x + z E z &lt; x + y
+ENTÃO INÍCIO
+SE x = y E y = z
+ENTÃO ESCREVA &quot;Triângulo Equilátero&quot;
+SENÃO SE x = y OU x = z OU y = z
+ENTÃO ESCREVA &quot;Triângulo Isósceles&quot;
+SENÃO SE x &lt;&gt; y E x &lt;&gt; z E y &lt;&gt; z
+ENTÃO ESCREVA &quot;Triângulo Escaleno&quot;
+FIM
+SENÃO ESCREVA &quot;Essas medidas não formam um triângulo&quot;
+FIM_ALGORITMO.</code></pre>
+<p>**</p>
+<p><strong>Resolução em TypeScript:</strong></p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> x<span class="op">:</span> <span class="dt">number</span><span class="op">;</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> y<span class="op">:</span> <span class="dt">number</span><span class="op">;</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> z<span class="op">:</span> <span class="dt">number</span><span class="op">;</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="bu">Number</span>(<span class="fu">prompt</span>(<span class="st">&#39;Insira o valor: &#39;</span>))<span class="op">;</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="bu">Number</span>(<span class="fu">prompt</span>(<span class="st">&#39;Insira o valor: &#39;</span>))<span class="op">;</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> <span class="bu">Number</span>(<span class="fu">prompt</span>(<span class="st">&#39;Insira o valor: &#39;</span>))<span class="op">;</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (x <span class="op">&lt;</span> y <span class="op">+</span> z <span class="op">&amp;&amp;</span> y <span class="op">&lt;</span> x <span class="op">+</span> z <span class="op">&amp;&amp;</span> z <span class="op">&lt;</span> x <span class="op">+</span> y) {</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (x <span class="op">===</span> y <span class="op">&amp;&amp;</span> y <span class="op">===</span> z) {</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>        <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">&quot;Triângulo Equilátero&quot;</span>)<span class="op">;</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    } <span class="cf">else</span> <span class="cf">if</span> (x <span class="op">===</span> y <span class="op">||</span> x <span class="op">===</span> z <span class="op">||</span> y <span class="op">===</span> z) {</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>        <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">&quot;Triângulo Isósceles&quot;</span>)<span class="op">;</span></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>    } <span class="cf">else</span> {</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>        <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">&quot;Triângulo Escaleno&quot;</span>)<span class="op">;</span></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>    <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">&quot;Essas medidas não formam um triângulo&quot;</span>)<span class="op">;</span></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<hr />
+<h3 id="exercício-10">Exercício 10</h3>
+<p><strong>Enunciado:</strong> Faça um programa que receba: * O código
+de um produto comprado, supondo que a digitação do código do produto
+seja sempre válida, isto é, um número inteiro entre 1 e 10. * O peso do
+produto em quilos. * O código do país de origem, supondo que a digitação
+do código seja sempre válida, isto é, um número inteiro entre 1 e 3.</p>
+<p>Tabelas:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">CÓDIGO DO PAÍS DE ORIGEM</th>
+<th style="text-align: left;">IMPOSTO</th>
+<th style="text-align: left;">CÓDIGO DO PRODUTO</th>
+<th style="text-align: left;">PREÇO POR GRAMA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">0%</td>
+<td style="text-align: left;">1 a 4</td>
+<td style="text-align: left;">10</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">15%</td>
+<td style="text-align: left;">5 a 7</td>
+<td style="text-align: left;">25</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">25%</td>
+<td style="text-align: left;">8 a 10</td>
+<td style="text-align: left;">35</td>
+</tr>
+</tbody>
+</table>
+<p>**</p>
+<p>Calcule e mostre: * o peso do produto convertido em gramas; * o preço
+total do produto comprado; * o valor do imposto, sabendo que ele é
+cobrado sobre o preço total do produto comprado e depende do país de
+origem; * o valor total, preço total do produto mais imposto.</p>
+<p><strong>Pseudocódigo:</strong></p>
+<pre class="text"><code>ALGORITMO
+DECLARE cod_prod, peso_quilos, cod_pais, peso_gramas, pre_total, imposto, valor_total, pre_grama NUMÉRICO
+LEIA cod_prod, peso_quilos, cod_pais
+peso_gramas &lt;- peso_quilos * 1000
+ESCREVA peso_gramas
+SE cod_prod &gt;= 1 E cod_prod &lt;= 4
+ENTÃO pre_grama &lt;- 10
+SE cod_prod &gt;= 5 E cod_prod &lt;= 7
+ENTÃO pre_grama &lt;- 25
+SE cod_prod &gt;= 8 E cod_prod &lt;= 10
+ENTÃO pre_grama &lt;- 35
+pre_total &lt;- peso_gramas * pre_grama
+ESCREVA pre_total
+SE cod_pais = 1
+ENTÃO imposto &lt;- 0
+SE cod_pais = 2
+ENTÃO imposto &lt;- pre_total * 15/100
+SE cod_pais = 3
+ENTÃO imposto &lt;- pre_total * 25/100
+ESCREVA imposto
+valor_total &lt;- pre_total + imposto
+ESCREVA valor_total
+FIM_ALGORITMO.</code></pre>
+<p>**</p>
+<hr />
+<h3 id="exercício-11">Exercício 11</h3>
+<p><strong>Enunciado:</strong> Faça um programa que receba o salário
+base e o tempo de serviço de um funcionário. Calcule e mostre: * O
+imposto, conforme a tabela a seguir.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">SALÁRIO BASE</th>
+<th style="text-align: left;">% SOBRE O SALÁRIO BASE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">&lt; R$ 200,00</td>
+<td style="text-align: left;">isento</td>
+</tr>
+<tr>
+<td style="text-align: left;">Entre R$ 200,00 (inclusive) e R$ 450,00
+(inclusive)</td>
+<td style="text-align: left;">3%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Entre R$ 450,00 e R$ 700,00</td>
+<td style="text-align: left;">8%</td>
+</tr>
+<tr>
+<td style="text-align: left;">&gt;= R$ 700,00</td>
+<td style="text-align: left;">12%</td>
+</tr>
+</tbody>
+</table>
+<p>**</p>
+<ul>
+<li>A gratificação, de acordo com a tabela a seguir.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">SALÁRIO BASE</th>
+<th style="text-align: left;">TEMPO DE SERVIÇO</th>
+<th style="text-align: left;">GRATIFICAÇÃO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Superior a R$ 500,00</td>
+<td style="text-align: left;">Até 3 anos</td>
+<td style="text-align: left;">20</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Mais de 3 anos</td>
+<td style="text-align: left;">30</td>
+</tr>
+<tr>
+<td style="text-align: left;">Até R$ 500,00</td>
+<td style="text-align: left;">Até 3 anos</td>
+<td style="text-align: left;">23</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Entre 3 e 6 anos</td>
+<td style="text-align: left;">35</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">De 6 anos para cima</td>
+<td style="text-align: left;">33</td>
+</tr>
+</tbody>
+</table>
+<p>**</p>
+<ul>
+<li>O salário líquido, ou seja, salário base menos imposto mais
+gratificação.</li>
+<li>A categoria, que está na tabela a seguir.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">SALÁRIO LÍQUIDO</th>
+<th style="text-align: left;">CLASSIFICAÇÃO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Até R$ 350,00</td>
+<td style="text-align: left;">A</td>
+</tr>
+<tr>
+<td style="text-align: left;">Entre R$ 350,00 e R$ 600,00</td>
+<td style="text-align: left;">B</td>
+</tr>
+<tr>
+<td style="text-align: left;">De R$ 600,00 para cima</td>
+<td style="text-align: left;">C</td>
+</tr>
+</tbody>
+</table>
+<p>**</p>
+<p><strong>Pseudocódigo:</strong></p>
+<pre class="text"><code>ALGORITMO
+DECLARE sal_base, tempo, imposto, grat, sal_liq NUMÉRICO
+LEIA sal_base, tempo
+SE sal_base &lt; 200
+ENTÃO imposto &lt;- 0
+SENÃO SE sal_base &lt;= 450
+ENTÃO imposto &lt;- 3/100 * sal_base
+SENÃO SE sal_base &lt; 700
+ENTÃO imposto &lt;- 8/100 * sal_base
+SENÃO imposto &lt;- 12/100 * sal_base
+ESCREVA imposto
+SE sal_base &gt; 500
+ENTÃO INÍCIO
+SE tempo &lt;= 3
+ENTÃO grat &lt;- 20
+SENÃO grat &lt;- 30
+FIM
+SENÃO INÍCIO
+SE tempo &lt;= 3
+ENTÃO grat &lt;- 23
+SENÃO SE tempo &lt; 6
+ENTÃO grat &lt;- 35
+SENÃO grat &lt;- 33
+FIM
+ESCREVA grat
+sal_liq &lt;- sal_base - imposto + grat
+ESCREVA sal_liq
+SE sal_liq &lt;= 350
+ENTÃO ESCREVA &quot;Classificação A&quot;
+SENÃO SE sal_liq &lt; 600
+ENTÃO ESCREVA &quot;Classificação B&quot;
+SENÃO ESCREVA &quot;Classificação C&quot;
+FIM_ALGORITMO.</code></pre>
+<p>**</p>
+<hr />
+<h3 id="exercício-12">Exercício 12</h3>
+<p><strong>Enunciado:</strong> Faça um programa que receba o preço, a
+categoria (1- limpeza; 2 alimentação; ou 3 - vestuário) e a situação (R
+- produtos que necessitam de refrigeração; e N produtos que não
+necessitam de refrigeração) de um produto. Calcule e mostre: * O valor
+do aumento, usando as regras que se seguem.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">PREÇO</th>
+<th style="text-align: left;">CATEGORIA</th>
+<th style="text-align: left;">PERCENTUAL DE AUMENTO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">&lt;= 25</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">5%</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">8%</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">10%</td>
+</tr>
+<tr>
+<td style="text-align: left;">&gt; 25</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">12%</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">15%</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">18%</td>
+</tr>
+</tbody>
+</table>
+<p>**</p>
+<ul>
+<li>O valor do imposto, usando as regras a seguir: O produto que
+preencher pelo menos um dos seguintes requisitos pagará imposto
+equivalente a 5% do preço; caso contrário, pagará 8%. Os requisitos são:
+Categoria: 2 , Situação: R.</li>
+<li>O novo preço, ou seja, o preço mais aumento menos imposto.</li>
+<li>A classificação, usando as regras a seguir.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">NOVO PREÇO</th>
+<th style="text-align: left;">CLASSIFICAÇÃO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">&lt;= R$ 50,00</td>
+<td style="text-align: left;">Barato</td>
+</tr>
+<tr>
+<td style="text-align: left;">Entre R$ 50,00 e R$ 120,00</td>
+<td style="text-align: left;">Normal</td>
+</tr>
+<tr>
+<td style="text-align: left;">&gt;= R$ 120,00</td>
+<td style="text-align: left;">Caro</td>
+</tr>
+</tbody>
+</table>
+<p>**</p>
+<p><strong>Pseudocódigo do material resolvido (transcrição do material
+fornecido):</strong></p>
+<pre class="text"><code>ALGORITMO
+DECLARE pre, valor_adic, imposto NUMÉRICO
+DECLARE pre_custo, desconto, novo_pre NUMÉRICO
+DECLARE tipo, refrig LITERAL
+LEIA pre, tipo, refrig
+SE refrig = &quot;N&quot;
+ENTÃO INÍCIO
+SE tipo = &quot;A&quot;
+ENTÃO INÍCIO
+SE pre &lt; 15
+ENTÃO valor_adic &lt;- 2
+SENÃO valor_adic &lt;- 5
+FIM
+SE tipo = &quot;L&quot;
+ENTÃO INÍCIO
+SE pre &lt; 10
+ENTÃO valor_adic &lt;- 1,50
+SENÃO valor_adic &lt;- 2,50
+FIM
+SE tipo = &quot;V&quot;
+ENTÃO INÍCIO
+SE pre &lt; 30
+ENTÃO valor_adic &lt;- 3
+SENÃO valor_adic &lt;- 2,5
+FIM
+FIM
+SENÃO INÍCIO
+SE tipo = &quot;A&quot;
+ENTÃO valor_adic &lt;- 8
+SE tipo = &quot;L&quot;
+ENTÃO valor_adic &lt;- 0
+SE tipo = &quot;V&quot;
+ENTÃO valor_adic &lt;- 0
+FIM
+ESCREVA valor_adic
+SE pre &lt; 25
+ENTÃO imposto &lt;- 5/100 * pre
+SENÃO imposto &lt;- 8/100 * pre
+ESCREVA imposto
+pre_custo &lt;- pre + imposto
+ESCREVA pre_custo
+SE tipo = &quot;A&quot; E refrig = &quot;S&quot;
+ENTÃO desconto &lt;- 3/100 * pre_custo
+SENÃO desconto &lt;- 0
+ESCREVA desconto
+novo_pre &lt;- pre_custo + valor_adic - desconto
+ESCREVA novo_pre
+SE novo_pre &lt;= 50
+ENTÃO ESCREVA &quot;Barato&quot;
+SENÃO SE novo_pre &lt; 100
+ENTÃO ESCREVA &quot;Normal&quot;
+SENÃO ESCREVA &quot;Caro&quot;
+FIM_ALGORITMO.</code></pre>
+<p>**</p>
+<hr />
+<h1 id="exercícios-propostos">Exercícios Propostos</h1>
+<p><strong>1.</strong> Faça um programa que receba quatro notas de um
+aluno, calcule e mostre a média aritmética das notas e a mensagem de
+aprovado ou reprovado, considerando para aprovação média 7.</p>
+<p><strong>2.</strong> Faça um programa que receba dois números e mostre
+o menor.</p>
+<p><strong>3.</strong> Faça um programa que receba dois números e
+execute as operações listadas a seguir, de acordo com a escolha do
+usuário. Se a opção digitada for inválida, mostre uma mensagem de erro e
+termine a execução do programa. Lembre-se de que, na operação 4, o
+segundo número deve ser diferente de zero.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">ESCOLHA DO USUÁRIO</th>
+<th style="text-align: left;">OPERAÇÃO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Média entre os números digitados</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Diferença do maior pelo menor</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Produto entre os números digitados</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">Divisão do primeiro pelo segundo</td>
+</tr>
+</tbody>
+</table>
+<p><strong>4.</strong> Uma empresa decide dar um aumento de 30% aos
+funcionários com salários inferiores a R$ 3000,00. Faça um programa que
+receba o salário do funcionário e mostre o valor do salário reajustado
+ou uma mensagem, caso ele não tenha direito ao aumento.</p>
+<p><strong>5.</strong> Um banco concederá um crédito especial aos seus
+clientes, de acordo com o saldo médio no último ano. Faça um programa
+que receba o saldo médio de um cliente e calcule o valor do crédito, de
+acordo com a tabela a seguir. Mostre o saldo médio e o valor do
+crédito.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">SALDO MÉDIO</th>
+<th style="text-align: left;">PERCENTUAL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Acima de R$ 400,00</td>
+<td style="text-align: left;">30% do saldo médio</td>
+</tr>
+<tr>
+<td style="text-align: left;">R$ 400,00 a R$ 300,00</td>
+<td style="text-align: left;">25% do saldo médio</td>
+</tr>
+<tr>
+<td style="text-align: left;">R$ 300,00 a R$ 200,00</td>
+<td style="text-align: left;">20% do saldo médio</td>
+</tr>
+<tr>
+<td style="text-align: left;">Até R$ 200,00</td>
+<td style="text-align: left;">10% do saldo médio</td>
+</tr>
+</tbody>
+</table>
+<p><strong>6.</strong> Faça um programa que receba o salário atual de um
+funcionário e, usando a tabela a seguir, calcule e mostre o valor do
+aumento e o novo salário.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">SALÁRIO</th>
+<th style="text-align: left;">PERCENTUAL DE AUMENTO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Até R$ 300,00</td>
+<td style="text-align: left;">15%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R$ 300,00 a R$ 600,00</td>
+<td style="text-align: left;">10%</td>
+</tr>
+<tr>
+<td style="text-align: left;">R$ 600,00 a R$ 900,00</td>
+<td style="text-align: left;">5%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Acima de R$ 900,00</td>
+<td style="text-align: left;">0%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>7.</strong> Faça um programa que receba o preço de um
+produto, calcule e mostre, de acordo com as tabelas a seguir, o novo
+preço e a classificação.</p>
+<p><strong>TABELA 1 - PERCENTUAL DE AUMENTO</strong> | PREÇO | % | | :—
+| :— | | Até R$ 50,00 | 5 | | Entre R$ 50,00 e R$ 100,00 | 10 | | Acima
+de R$ 100,00 | 15 |</p>
+<p><strong>TABELA 2 - CLASSIFICAÇÕES</strong> | NOVO PREÇO |
+CLASSIFICAÇÃO | | :— | :— | | Até R$ 80,00 | Barato | | Entre R$ 80,00 e
+R$ 120,00 (inclusive) | Normal | | Entre R$ 120,00 e R$ 200,00
+(inclusive) | Caro | | Maior que R$ 200,00 | Muito caro |</p>
+<p><strong>8.</strong> Uma agência bancária possui dois tipos de
+investimentos, conforme o quadro a seguir. Faça um programa que receba o
+tipo de investimento e seu valor, calcule e mostre o valor corrigido
+após um mês de investimento, de acordo com o tipo de investimento.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">TIPO</th>
+<th style="text-align: left;">DESCRIÇÃO</th>
+<th style="text-align: left;">RENDIMENTO MENSAL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Poupança</td>
+<td style="text-align: left;">3%</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Fundos de renda fixa</td>
+<td style="text-align: left;">4%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>9.</strong> Faça um programa que verifique a validade de uma
+senha fornecida pelo usuário. A senha é 4531. O programa deve mostrar
+uma mensagem de permissão de acesso ou não.</p>
+<p><strong>10.</strong> Faça um programa que receba a altura e o sexo de
+uma pessoa e calcule e mostre seu peso ideal, utilizando as seguintes
+fórmulas (onde h é a altura): para homens: (72.7 * h) - 58; para
+mulheres: (62.1 * h) - 44.7.</p>
+<p><strong>11.</strong> Faça um programa que receba o preço de um
+produto e seu código de origem e mostre sua procedência. A procedência
+obedece à tabela a seguir.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">CÓDIGO DE ORIGEM</th>
+<th style="text-align: left;">PROCEDÊNCIA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Sul</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Norte</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Leste</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">Oeste</td>
+</tr>
+<tr>
+<td style="text-align: left;">5 ou 6</td>
+<td style="text-align: left;">Nordeste</td>
+</tr>
+<tr>
+<td style="text-align: left;">7 ou 8 ou 9</td>
+<td style="text-align: left;">Sudeste</td>
+</tr>
+<tr>
+<td style="text-align: left;">10 a 20</td>
+<td style="text-align: left;">Centro-oeste</td>
+</tr>
+<tr>
+<td style="text-align: left;">21 a 30</td>
+<td style="text-align: left;">Nordeste</td>
+</tr>
+</tbody>
+</table>
+<p><strong>12.</strong> Faça um programa que receba: o código do produto
+comprado; e a quantidade comprada do produto . Calcule e mostre: o preço
+unitário do produto comprado, seguindo a Tabela I; o preço total da
+nota; o valor do desconto, seguindo a Tabela II e aplicado sobre o preço
+total da nota; e o preço final da nota depois do desconto .</p>
+<p><strong>TABELA I</strong> | CÓDIGO | PREÇO | | :— | :— | | 1 a 10 |
+R$ 10,00 | | 11 a 20 | R$ 15,00 | | 21 a 30 | R$ 20,00 | | 31 a 40 | R$
+30,00 |</p>
+<p><strong>TABELA II</strong> | PREÇO TOTAL DA NOTA | % DE DESCONTO | |
+:— | :— | | Até R$ 250,00 | 5% | | Entre R$ 250,00 e R$ 500,00 | 10% | |
+Acima de R$ 500,00 | 15% |</p>
+<p><strong>13.</strong> Uma empresa decidiu dar uma gratificação de
+Natal a seus funcionários, baseada no número de horas extras e no número
+de horas que o funcionário faltou ao trabalho. O valor do prêmio é
+obtido pela consulta à tabela que se segue, na qual: H = número de horas
+extras - (2/3 * (número de horas falta)).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">H (MINUTOS)</th>
+<th style="text-align: left;">PRÊMIO (R$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">&gt;= 2.400</td>
+<td style="text-align: left;">500,00</td>
+</tr>
+<tr>
+<td style="text-align: left;">1.800 a 2.400</td>
+<td style="text-align: left;">400,00</td>
+</tr>
+<tr>
+<td style="text-align: left;">1.200 a 1.800</td>
+<td style="text-align: left;">300,00</td>
+</tr>
+<tr>
+<td style="text-align: left;">600 a 1.200</td>
+<td style="text-align: left;">200,00</td>
+</tr>
+<tr>
+<td style="text-align: left;">&lt; 600</td>
+<td style="text-align: left;">100,00</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css"></p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/typescript.min.js"></script>
+<script>hljs.highlightAll();</script>
